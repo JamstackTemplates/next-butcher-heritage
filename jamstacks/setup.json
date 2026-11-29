@@ -1,0 +1,428 @@
+{
+  "schema": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "name",
+      "description",
+      "headline",
+      "introduction",
+      "email"
+    ],
+    "properties": {
+      "name": {
+        "type": "string",
+        "title": "Business name",
+        "maxLength": 100,
+        "ui": {
+          "autocomplete": "organization"
+        }
+      },
+      "description": {
+        "type": "string",
+        "title": "Site description",
+        "maxLength": 300,
+        "ui": {
+          "widget": "textarea"
+        }
+      },
+      "headline": {
+        "type": "string",
+        "title": "Homepage headline",
+        "maxLength": 120
+      },
+      "introduction": {
+        "type": "string",
+        "title": "Homepage introduction",
+        "maxLength": 240,
+        "ui": {
+          "widget": "textarea"
+        }
+      },
+      "established": {
+        "type": "string",
+        "title": "Year established",
+        "maxLength": 4,
+        "ui": {
+          "placeholder": "1928"
+        }
+      },
+      "email": {
+        "type": "string",
+        "title": "Public email",
+        "maxLength": 160,
+        "format": "email",
+        "ui": {
+          "autocomplete": "email"
+        }
+      },
+      "phone": {
+        "type": "string",
+        "title": "Public phone",
+        "maxLength": 32,
+        "format": "tel",
+        "description": "Include your country code for international calls.",
+        "ui": {
+          "autocomplete": "tel"
+        }
+      },
+      "address": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "title": "Shop address",
+        "additionalProperties": false,
+        "properties": {
+          "venue": {
+            "type": "string",
+            "title": "Market or venue name",
+            "maxLength": 90
+          },
+          "streetAddress": {
+            "type": "string",
+            "title": "Street address",
+            "maxLength": 120,
+            "ui": {
+              "autocomplete": "address-line1"
+            }
+          },
+          "addressLocality": {
+            "type": "string",
+            "title": "Town or city",
+            "maxLength": 80,
+            "ui": {
+              "autocomplete": "address-level2"
+            }
+          },
+          "addressRegion": {
+            "type": "string",
+            "title": "State or region",
+            "maxLength": 80,
+            "ui": {
+              "autocomplete": "address-level1"
+            }
+          },
+          "postalCode": {
+            "type": "string",
+            "title": "Postcode",
+            "maxLength": 16,
+            "ui": {
+              "autocomplete": "postal-code"
+            }
+          },
+          "addressCountry": {
+            "type": "string",
+            "title": "Country code",
+            "maxLength": 2,
+            "format": "country-code",
+            "ui": {
+              "autocomplete": "country",
+              "placeholder": "AU"
+            }
+          }
+        }
+      },
+      "hours": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "title": "Weekly trading hours",
+        "description": "Use local 24-hour times such as 09:00–17:00. Leave a day blank when the shop is closed.",
+        "additionalProperties": false,
+        "properties": {
+          "monday": {
+            "type": "string",
+            "title": "Monday",
+            "maxLength": 11,
+            "format": "office-hours",
+            "ui": {
+              "placeholder": "09:00–17:00"
+            }
+          },
+          "tuesday": {
+            "type": "string",
+            "title": "Tuesday",
+            "maxLength": 11,
+            "format": "office-hours",
+            "ui": {
+              "placeholder": "09:00–17:00"
+            }
+          },
+          "wednesday": {
+            "type": "string",
+            "title": "Wednesday",
+            "maxLength": 11,
+            "format": "office-hours",
+            "ui": {
+              "placeholder": "09:00–17:00"
+            }
+          },
+          "thursday": {
+            "type": "string",
+            "title": "Thursday",
+            "maxLength": 11,
+            "format": "office-hours",
+            "ui": {
+              "placeholder": "09:00–17:00"
+            }
+          },
+          "friday": {
+            "type": "string",
+            "title": "Friday",
+            "maxLength": 11,
+            "format": "office-hours",
+            "ui": {
+              "placeholder": "09:00–17:00"
+            }
+          },
+          "saturday": {
+            "type": "string",
+            "title": "Saturday",
+            "maxLength": 11,
+            "format": "office-hours",
+            "ui": {
+              "placeholder": "09:00–17:00"
+            }
+          },
+          "sunday": {
+            "type": "string",
+            "title": "Sunday",
+            "maxLength": 11,
+            "format": "office-hours",
+            "ui": {
+              "placeholder": "09:00–17:00"
+            }
+          }
+        }
+      },
+      "timeZone": {
+        "type": "string",
+        "title": "Time zone",
+        "maxLength": 80,
+        "format": "time-zone",
+        "ui": {
+          "widget": "time-zone"
+        }
+      }
+    }
+  },
+  "files": {
+    "content/business.ts": "a670c990fc5c4dd39e30978e9b517145c251b82e3a938628c921753d38087abd",
+    "site.config.json": "5ff480b41b54196d1e8017e450a574116cc2fa05e3914f8287a0bcf1ab8047a3"
+  },
+  "bindings": {
+    "name": {
+      "file": "site.config.json",
+      "property": "name"
+    },
+    "description": {
+      "file": "site.config.json",
+      "property": "description"
+    },
+    "headline": {
+      "file": "content/business.ts",
+      "find": "\"Saltbush & Cleaver\"",
+      "format": "tsValue"
+    },
+    "introduction": {
+      "file": "content/business.ts",
+      "find": "\"Cut to order since 1928. Here's what's on the board this week.\"",
+      "format": "tsValue"
+    },
+    "established": {
+      "file": "content/business.ts",
+      "find": "\"1928\"",
+      "format": "tsValue"
+    },
+    "email": {
+      "file": "content/business.ts",
+      "find": "\"counter@saltbushandcleaver.example\"",
+      "format": "tsValue"
+    },
+    "phone": {
+      "file": "content/business.ts",
+      "find": "\"+61 8 7010 0472\"",
+      "format": "tsValue"
+    },
+    "address": {
+      "file": "content/business.ts",
+      "find": "\"Adelaide Central Market\\t44–60 Gouger Street\\tAdelaide\\tSA\\t5000\\tAU\"",
+      "format": "tsValue",
+      "capture": {
+        "pattern": "(?<venue>[^\\t]*)\\t(?<street>[^\\t]*)\\t(?<city>[^\\t]*)\\t(?<region>[^\\t]*)\\t(?<post>[^\\t]*)\\t(?<country>[A-Z]{2})",
+        "fields": {
+          "venue": "venue",
+          "streetAddress": "street",
+          "addressLocality": "city",
+          "addressRegion": "region",
+          "postalCode": "post",
+          "addressCountry": "country"
+        }
+      },
+      "project": {
+        "parts": [
+          {
+            "fields": [
+              "address.venue"
+            ]
+          },
+          "\t",
+          {
+            "fields": [
+              "address.streetAddress"
+            ]
+          },
+          "\t",
+          {
+            "fields": [
+              "address.addressLocality"
+            ]
+          },
+          "\t",
+          {
+            "fields": [
+              "address.addressRegion"
+            ]
+          },
+          "\t",
+          {
+            "fields": [
+              "address.postalCode"
+            ]
+          },
+          "\t",
+          {
+            "fields": [
+              "address.addressCountry"
+            ]
+          }
+        ],
+        "unlessEmpty": [
+          "address.venue",
+          "address.streetAddress",
+          "address.addressLocality",
+          "address.addressRegion",
+          "address.postalCode",
+          "address.addressCountry"
+        ]
+      }
+    },
+    "hours": {
+      "file": "content/business.ts",
+      "find": "\"Tu-Th 07:30–17:30; Fr 07:00–21:00; Sa 07:00–15:00\"",
+      "format": "tsValue",
+      "capture": {
+        "pattern": "Tu-Th (?<midweek>\\d{2}:\\d{2}–\\d{2}:\\d{2}); Fr (?<fri>\\d{2}:\\d{2}–\\d{2}:\\d{2}); Sa (?<sat>\\d{2}:\\d{2}–\\d{2}:\\d{2})",
+        "fields": {
+          "tuesday": "midweek",
+          "wednesday": "midweek",
+          "thursday": "midweek",
+          "friday": "fri",
+          "saturday": "sat"
+        }
+      },
+      "project": {
+        "parts": [
+          {
+            "fields": [
+              "hours.monday"
+            ],
+            "prefix": "Mo "
+          },
+          {
+            "fields": [
+              "hours.tuesday"
+            ],
+            "prefix": "Tu "
+          },
+          {
+            "fields": [
+              "hours.wednesday"
+            ],
+            "prefix": "We "
+          },
+          {
+            "fields": [
+              "hours.thursday"
+            ],
+            "prefix": "Th "
+          },
+          {
+            "fields": [
+              "hours.friday"
+            ],
+            "prefix": "Fr "
+          },
+          {
+            "fields": [
+              "hours.saturday"
+            ],
+            "prefix": "Sa "
+          },
+          {
+            "fields": [
+              "hours.sunday"
+            ],
+            "prefix": "Su "
+          }
+        ],
+        "separator": "; "
+      }
+    },
+    "timeZone": {
+      "file": "site.config.json",
+      "property": "timeZone"
+    }
+  },
+  "textReplacements": [
+    {
+      "file": "content/business.ts",
+      "find": "\"Saltbush & Cleaver\"",
+      "format": "tsValue",
+      "whenChanged": [
+        "name"
+      ],
+      "fromField": "name"
+    },
+    {
+      "file": "content/business.ts",
+      "find": "\"Cut to order since 1928. Here's what's on the board this week.\"",
+      "format": "tsValue",
+      "whenChanged": [
+        "established"
+      ],
+      "fromField": "established",
+      "prefix": "Cut to order since ",
+      "suffix": ". Here's what's on the board this week.",
+      "empty": "Cut to order. Here's what's on the board this week."
+    },
+    {
+      "file": "content/business.ts",
+      "find": "\"On the Grote Street side, by the clock.\"",
+      "format": "tsValue",
+      "whenChanged": [
+        "address"
+      ],
+      "replace": ""
+    },
+    {
+      "file": "content/business.ts",
+      "find": "{ latitude: -34.9298, longitude: 138.5988 }",
+      "whenChanged": [
+        "address"
+      ],
+      "replace": "null"
+    },
+    {
+      "file": "content/business.ts",
+      "find": " Our saltbush lamb comes from the South Australian rangelands.",
+      "whenChanged": [
+        "address"
+      ],
+      "replace": ""
+    }
+  ]
+}

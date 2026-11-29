@@ -46,18 +46,20 @@ function pricedItem(item: { name: string; priceCents: number; available: boolean
 
 export function validateContent(content = butcherContent) {
   const { business, specials, packs, noticeDays, primals, guides, christmas, christmasItems } = content;
-  for (const key of ['name', 'wordmark', 'tagline', 'introduction', 'story', 'directions', 'mapQuery', 'priceRange'] as const) {
+  for (const key of ['name', 'wordmark', 'headline', 'introduction', 'story', 'priceRange'] as const) {
     requiredText(business[key], `business.${key}`);
   }
-  positive(business.established, 'business.established');
   requireField(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(business.email), 'business.email: valid public email required');
-  requiredText(business.phone, 'business.phone');
-  requireField(/^\+\d{8,15}$/.test(business.telephone), 'business.telephone: use an international number');
-  for (const [key, value] of Object.entries(business.address)) requiredText(value, `business.address.${key}`);
-  requireField(Math.abs(business.geo.latitude) <= 90 && Math.abs(business.geo.longitude) <= 180, 'business.geo: invalid coordinates');
+  if (business.phone) {
+    requireField(/^\+?[0-9(). -]{5,32}$/.test(business.phone) && /^\+?\d{5,32}$/.test(business.telephone),
+      'business.phone: valid public phone number required');
+  }
+  if (business.geo) {
+    requireField(Math.abs(business.geo.latitude) <= 90 && Math.abs(business.geo.longitude) <= 180, 'business.geo: invalid coordinates');
+  }
   requiredText(business.enquiries.introduction, 'business.enquiries.introduction');
   boolean(business.showMap, 'business.showMap');
-  validateHours(business.hours);
+  if (business.hours.length) validateHours(business.hours);
 
   ids(specials.items, 'specials');
   requireField(isCalendarDate(specials.weekOf) && calendarDate(specials.weekOf).getUTCDay() === 2, 'specials.weekOf: use a Tuesday in YYYY-MM-DD');

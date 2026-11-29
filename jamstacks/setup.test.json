@@ -1,0 +1,30 @@
+{
+  "domain": "juniperbrule.example",
+  "values": {
+    "name": "Juniper & Brûlé Butchery",
+    "description": "A neighborhood meat counter for smoked sausages, dry-aged steaks, grill bundles, kitchen advice and holiday pickup requests.",
+    "headline": "Gather. Dig in.",
+    "introduction": "Stock up for a lakeside cookout or bring home dinner from the smokehouse.",
+    "established": "1984",
+    "email": "counter@juniperandbrule.example",
+    "phone": "+1 206 555 0148",
+    "address": {
+      "venue": "Harborview Public Market",
+      "streetAddress": "70 Mercer Ave, Bay 2",
+      "addressLocality": "Seattle",
+      "addressRegion": "WA",
+      "postalCode": "98109",
+      "addressCountry": "US"
+    },
+    "hours": {
+      "monday": "10:00–18:00",
+      "tuesday": "10:00–18:00",
+      "wednesday": "11:00–19:00",
+      "thursday": "10:00–18:00",
+      "friday": "10:00–19:30",
+      "saturday": "",
+      "sunday": ""
+    },
+    "timeZone": "America/Los_Angeles"
+  }
+}

@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import type { ChristmasSeason } from '../content/christmas.ts';
 import { tradingDates } from '../lib/dates.ts';
 import { christmasCountdown, christmasHours } from '../lib/christmas.ts';
-import { DAYS, openingLabel, validateHours, type OpeningHours } from '../lib/hours.ts';
+import { DAYS, openingLabel, parseOpeningHours, validateHours, type OpeningHours } from '../lib/hours.ts';
 
 const hours: OpeningHours[] = DAYS.map(day => day === 'Monday' ? { day } : { day, opens: '09:00', closes: '17:00' });
 const at = (date: string, zone = 'America/New_York') => openingLabel(hours, zone, new Date(date));
@@ -31,6 +31,17 @@ test('invalid/incomplete/overnight intervals name the weekday to fix', () => {
   for (const opens of ['24:00', '9:00', '18:00']) assert.throws(() => validateHours(hours.map(x => x.day === 'Tuesday' ? { ...x, opens } : x)), /Tuesday/);
   assert.throws(() => validateHours(hours.slice(1)), /Monday/);
   assert.throws(() => validateHours(hours.map(x => x.day === 'Tuesday' ? { ...x, closes: undefined } : x)), /Tuesday/);
+});
+
+test('a blank shop schedule is omitted and day ranges expand without filling closed days', () => {
+  assert.deepEqual(parseOpeningHours(''), []);
+  const schedule = parseOpeningHours('Tu-Th 09:30–17:30; Sa 08:00–12:00');
+  assert.deepEqual(schedule, DAYS.map(day => {
+    if (day === 'Saturday') return { day, opens: '08:00', closes: '12:00' };
+    if (['Tuesday', 'Wednesday', 'Thursday'].includes(day)) return { day, opens: '09:30', closes: '17:30' };
+    return { day };
+  }));
+  assert.throws(() => parseOpeningHours('Tu-Th 09:30–17:30; We 08:00–12:00'), /repeat Wednesday/);
 });
 
 const adelaideHours: OpeningHours[] = [

@@ -32,6 +32,28 @@ export function validateHours(hours: readonly OpeningHours[]): void {
   }
   if (hours.length !== 7) throw new Error('hours: expected seven weekdays');
 }
+const DAY_CODES = ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'];
+
+export function parseOpeningHours(schedule: string): OpeningHours[] {
+  if (!schedule.trim()) return [];
+  const hours: OpeningHours[] = DAYS.map(day => ({ day }));
+  for (const entry of schedule.split(';')) {
+    const match = /^([A-Za-z]{2})(?:-([A-Za-z]{2}))? (\d{2}:\d{2})[–-](\d{2}:\d{2})$/.exec(entry.trim());
+    if (!match) throw new Error(`Invalid opening hours: ${entry.trim()}`);
+    const [, start, end, opens, closes] = match;
+    const first = DAY_CODES.indexOf(start);
+    const last = DAY_CODES.indexOf(end ?? start);
+    if (first < 0 || last < first) throw new Error(`Invalid opening days: ${entry.trim()}`);
+    for (let index = first; index <= last; index++) {
+      const { day, opens: previous } = hours[index];
+      if (previous) throw new Error(`Opening hours repeat ${day}`);
+      hours[index] = { day, opens, closes };
+    }
+  }
+  validateHours(hours);
+  return hours;
+}
+
 /** Browser callers supply the clock; build/static views never compute current availability. */
 export function openingLabel(hours: readonly OpeningHours[], timeZone: string, now = new Date(), overrides: HoursOverrides = {}): string {
   const fallback = 'See opening hours';

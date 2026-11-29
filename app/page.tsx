@@ -4,12 +4,11 @@ import { primals } from '../content/cuts';
 import { packs } from '../content/packs';
 import { specials } from '../content/specials';
 import { ChristmasWreath, HookRail, SaltbushSprig, TileBand, TwineDivider } from '../components/art/marks';
-import { CallToAction, DirectionsLink, Heading, Label, OpeningTicket, Paragraph, ShopAddress, Subheading, VisitMap, WeeklyHours } from '../components/counter';
+import { CallToAction, Heading, Label, OpeningTicket, Paragraph, ShopLocation, Subheading, WeeklyHours } from '../components/counter';
 import { ChristmasLink } from '../components/christmas-link';
 import { CutChart } from '../components/cut-chart';
 import { Hero } from '../components/home-hero';
 import { PackShelf } from '../components/pack-display';
-import { SiteLink } from '../components/site-link';
 import { SpecialsBoard } from '../components/specials-board';
 import { dateLabel, dateSpan, tradingDates } from '../lib/dates';
 import { pageMetadata } from '../lib/metadata';
@@ -19,22 +18,18 @@ export const metadata = pageMetadata('/');
 
 export default function HomePage() {
   const homePrimals = primals.filter(entry => entry.animal === 'lamb' && entry.id !== 'lamb-loin');
-  const [wordmark, ...rest] = business.wordmark.split(' & ');
+  const { address, established, headline, hours, introduction } = business;
+  const location = address?.venue || address?.locality;
   return <>
     <Hero>
-      <Hero.Location>{business.address.venue}</Hero.Location>
-      <Hero.Brand>
-        {wordmark}
-        {rest.length ? <span className="block whitespace-nowrap">
-          <span className="mr-[.14em] align-[.1em] text-[.55em] text-oxblood">&amp;</span>{' '}{rest.join(' & ')}
-        </span> : null}
-      </Hero.Brand>
-      <Hero.Lead>{business.tagline} Here's what's on the board this week.</Hero.Lead>
+      {location && <Hero.Location>{location}</Hero.Location>}
+      <Hero.Brand>{headline}</Hero.Brand>
+      <Hero.Lead>{introduction}</Hero.Lead>
       <Hero.Actions>
         <CallToAction href="/specials/">See this week's specials</CallToAction>
         <ChristmasLink>Christmas preorder enquiries</ChristmasLink>
       </Hero.Actions>
-      <Hero.Hours/>
+      {hours.length > 0 && <Hero.Hours/>}
     </Hero>
 
     <TileBand/>
@@ -93,9 +88,9 @@ export default function HomePage() {
 
     <section className="paper-surface section-pad relative z-[1]">
       <div aria-hidden="true" className="torn-edge no-print"/>
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden no-print">
-        <p className="watermark-numerals absolute -right-6 bottom-[-.08em] text-[clamp(8rem,24vw,22rem)]">1928</p>
-      </div>
+      {established && <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden no-print">
+        <p className="watermark-numerals absolute -right-6 bottom-[-.08em] text-[clamp(8rem,24vw,22rem)]">{established}</p>
+      </div>}
       <div className="wrap counter-reveal relative grid items-center gap-8 lg:grid-cols-[.95fr_1.05fr] lg:gap-16">
         <div className="marble-surface border border-line p-6 sm:p-10">
           <Heading>The shop</Heading>
@@ -112,25 +107,20 @@ export default function HomePage() {
       </div>
     </section>
 
-    <section id="find-us" className="marble-surface section-pad pt-0!">
+    {(address || hours.length > 0) && <section id="find-us" className="marble-surface section-pad pt-0!">
       <div aria-hidden="true" className="brass-rail mx-auto mb-[clamp(3rem,6vw,6rem)] w-[min(100%-2.5rem,78rem)] no-print"/>
       <div className="wrap counter-reveal">
         <Heading>Find us</Heading>
-        <div className="mt-6 grid items-start gap-8 lg:grid-cols-[.8fr_1.2fr] lg:gap-12">
-          <div className="enamel px-5 py-6 sm:px-8">
+        <div className={`mt-6 grid items-start gap-8 lg:gap-12 ${address && hours.length ? 'lg:grid-cols-[.8fr_1.2fr]' : 'max-w-xl'}`}>
+          {hours.length > 0 && <div className="enamel px-5 py-6 sm:px-8">
             <Subheading>Trading hours</Subheading>
             <OpeningTicket className="my-4"/>
             <WeeklyHours/>
-          </div>
-          <div>
-            <ShopAddress/>
-            <Paragraph className="mt-2 text-muted">{business.directions}</Paragraph>
-            <div className="mt-3 mb-5"><DirectionsLink>Get directions</DirectionsLink></div>
-            <VisitMap>Show market map</VisitMap>
-          </div>
+          </div>}
+          {address && <div><ShopLocation/></div>}
         </div>
       </div>
-    </section>
+    </section>}
 
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(businessStructuredData()) }} />
   </>;

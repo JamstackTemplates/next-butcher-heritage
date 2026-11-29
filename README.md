@@ -24,7 +24,7 @@ Use Node 24 or later. Run `npm ci` to install, `npm run dev` for local editing, 
 
 | File | Owner-editable values |
 | --- | --- |
-| `content/business.ts` | Wordmark, year, story, public contact details, address, map query, directions, geographic coordinates and weekly hours |
+| `content/business.ts` | Homepage headline and introduction, founding year, story, public contact details, postal address, directions, geographic coordinates and weekly hours |
 | `content/specials.ts` | Board dates, item copy, animal, prices, unit, availability, featured and selling-fast flags |
 | `content/packs.ts` | Collection notice, serving counts, contents, total prices and availability |
 | `content/christmas.ts` | Opening and closing dates for enquiries, collection dates and hours, closures, sizes, prices and availability |
@@ -53,18 +53,21 @@ The same edit updates Home and Specials. Run `npm run check` to validate and reb
 - For each Christmas season, set `enquiriesOpen`, `enquiriesClose`, `collectionDays`,
   `collectionHours` and `closedDays` together. Collection days follow the closing date and
   each uses a same-day 24-hour `HH:MM` interval. Holiday dates override regular trading hours.
-  Enquiries close at the end of the listed Adelaide date.
+  Enquiries close at the end of the listed date in the shop's configured time zone.
 - Guides have three to six steps, linked `cutIds`, elapsed and active minutes, heat and optional
   core temperature, and resting minutes. Elapsed time includes resting and preparation waits.
 
 ### Move or rename the shop
 
-Update the display name in both `content/business.ts` and `site.config.json`. For phone edits,
-set `phone` for display and `telephone` for the international dial link. Update `address`,
-`mapQuery`, `geo` and `directions` together. `showMap: false` hides the optional Google Maps
-disclosure. The directions link remains available.
+Set the public name in `site.config.json` and the homepage headline in `content/business.ts`.
+Include the country code in `publicPhone` for an international dial link. In `postalAddress`, enter
+the venue, street, locality, region, postcode and two-letter country code in that order, separated
+by `\t`. Keep the separators when skipping a part. Review `geo` and `directions` after moving.
+Set `showMap: false` to hide the embedded map while keeping the directions link.
 
-Weekly `hours` use local 24-hour `HH:MM` and omit both times for a closed day. The browser
+Write `openingSchedule` in local 24-hour time, for example
+`Mo-Th 09:00–17:00; Fr 09:00–16:00`. Omit closed days and use an empty string to hide weekly
+hours. The browser
 refreshes status every minute in the configured IANA zone. The static export provides the weekly
 schedule and fixed seasonal dates. The hours model supports intervals within one day.
 
@@ -168,7 +171,7 @@ through a running Next.js server. Do not put private credentials into CSP or rel
 The customer website uses `app/`, `components/`, `content/`, `lib/`, `public/` and `types/`.
 `scripts/` serves and checks the export. `tests/` covers owner edits, hours and configuration.
 `jamstacks/` holds removable gallery metadata, captures and the SVG source for `public/og.png`.
-The social image uses stable shop copy and is 1200 × 630.
+The shared social image is 1200 × 630.
 
 After a fresh normal build, refresh the gallery screenshots using the portal tool and validate them.
 

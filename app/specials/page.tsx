@@ -1,3 +1,4 @@
+import { business } from '../../content/business';
 import { specials } from '../../content/specials';
 import { HookRail } from '../../components/art/marks';
 import { CallToAction, Heading, Paragraph } from '../../components/counter';
@@ -6,7 +7,7 @@ import { SpecialsBoard } from '../../components/specials-board';
 import { dateSpan } from '../../lib/dates';
 import { pageMetadata } from '../../lib/metadata';
 
-export const metadata = pageMetadata('/specials/', 'Specials', 'See this week’s counter specials, prices and availability at Saltbush & Cleaver.');
+export const metadata = pageMetadata('/specials/', 'Specials', `See this week’s counter specials, prices and availability at ${business.name}.`);
 
 export default function SpecialsPage() {
   return <>

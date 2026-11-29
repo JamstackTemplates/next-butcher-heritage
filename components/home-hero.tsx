@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { business } from '../content/business';
 import { asset } from '../lib/paths';
 import { Icon } from './art/marks';
 import { OpeningTicket } from './counter';
@@ -34,6 +35,7 @@ function HeroArt() {
 
 /** A round gilt shop seal, lettered like the window transfer on the glass. */
 function ShopSeal() {
+  if (!business.established) return null;
   return <svg aria-hidden="true" viewBox="0 0 120 120" className="hero-seal size-28 xl:size-32">
     <defs><path id="seal-ring" d="M60 60m-41 0a41 41 0 1 1 82 0a41 41 0 1 1-82 0"/></defs>
     <circle cx="60" cy="60" r="57" fill="var(--glass)" stroke="var(--gilt)" strokeWidth="2"/>
@@ -43,7 +45,7 @@ function ShopSeal() {
       <textPath href="#seal-ring" startOffset="0">FAMILY BUTCHERS · CUT TO ORDER ·</textPath>
     </text>
     <text x="60" y="57" textAnchor="middle" fill="var(--light-gold)" fontFamily="var(--font-sans)" fontSize="8" fontWeight="700" letterSpacing="2">EST.</text>
-    <text x="60" y="74" textAnchor="middle" fill="var(--light-gold)" fontFamily="var(--font-display)" fontSize="17">1928</text>
+    <text x="60" y="74" textAnchor="middle" fill="var(--light-gold)" fontFamily="var(--font-display)" fontSize="17">{business.established}</text>
     <path d="M44 80h32" stroke="var(--gilt)" strokeWidth=".8"/>
   </svg>;
 }
@@ -64,19 +66,30 @@ function Location({ children }: Copy) {
   </p>;
 }
 
-function Brand({ children }: Copy) {
-  return <h1 className="relative w-fit pt-5 font-display text-[clamp(2.6rem,6.4vw,6rem)] leading-[1.02] tracking-[-.045em] text-ink md:pt-7">
+function Brand({ children }: { children: string }) {
+  const ampersand = children.indexOf(' & ');
+  const sentenceBreak = /[.!?]\s+/.exec(children);
+  const split = ampersand >= 0 ? ampersand : sentenceBreak ? sentenceBreak.index + 1 : children.length;
+  const leading = children.slice(0, split);
+  const trailing = children.slice(split).trim();
+  const size = children.length > 44 ? 'text-[clamp(2rem,3.9vw,3.6rem)]' : 'text-[clamp(2.6rem,6.4vw,6rem)]';
+
+  return <h1 className={`relative w-fit max-w-full wrap-anywhere pt-5 font-display leading-[1.02] tracking-[-.045em] text-ink md:pt-7 ${size}`}>
     <svg aria-hidden="true" className="absolute inset-x-0 top-0 h-6 w-full text-gilt" viewBox="0 0 320 24" preserveAspectRatio="none">
       <path d="M2 22Q160-14 318 22" fill="none" stroke="currentColor" strokeWidth="1.6"/>
       <path d="M8 22Q160-6 312 22" fill="none" stroke="currentColor" strokeWidth=".6"/>
       <path d="m154 5 6-4 6 4-6 4Z" fill="currentColor"/>
     </svg>
-    {children}
+    {leading}{trailing && <span className="block">
+      {' '}{ampersand >= 0 ? <>
+        <span className="mr-[.14em] align-[.1em] text-[.55em] text-oxblood">&amp;</span>{trailing.slice(1)}
+      </> : trailing}
+    </span>}
   </h1>;
 }
 
 function Lead({ children }: Copy) {
-  return <p className="mt-4 max-w-[30ch] text-[clamp(1.05rem,1.75vw,1.4rem)] leading-snug font-semibold md:mt-6">{children}</p>;
+  return <p className="mt-4 max-w-[30ch] whitespace-pre-line wrap-anywhere text-[clamp(1.05rem,1.75vw,1.4rem)] leading-snug font-semibold md:mt-6">{children}</p>;
 }
 
 function Actions({ children }: Copy) {

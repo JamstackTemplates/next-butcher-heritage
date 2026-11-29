@@ -4,20 +4,27 @@ import { site } from './site.ts';
 
 export function businessStructuredData() {
   const url = absoluteUrl('/');
-  const { street, locality, region, postcode, countryCode } = business.address;
+  const { address, geo, telephone } = business;
+  const openingHours = business.hours.flatMap(entry => entry.opens && entry.closes ? [{
+    '@type': 'OpeningHoursSpecification', dayOfWeek: `https://schema.org/${entry.day}`,
+    opens: entry.opens, closes: entry.closes,
+  }] : []);
   return {
     '@context': 'https://schema.org', '@type': 'Store',
     name: business.name, description: site.description || business.introduction,
-    email: business.email, telephone: business.telephone, priceRange: business.priceRange,
-    address: {
-      '@type': 'PostalAddress', streetAddress: street, addressLocality: locality, addressRegion: region,
-      postalCode: postcode, addressCountry: countryCode,
-    },
-    geo: { '@type': 'GeoCoordinates', ...business.geo },
-    openingHoursSpecification: business.hours.flatMap(entry => entry.opens && entry.closes ? [{
-      '@type': 'OpeningHoursSpecification', dayOfWeek: `https://schema.org/${entry.day}`,
-      opens: entry.opens, closes: entry.closes,
-    }] : []),
+    email: business.email, priceRange: business.priceRange,
+    ...(telephone ? { telephone } : {}),
+    ...(address ? { address: {
+      '@type': 'PostalAddress',
+      ...(address.venue ? { name: address.venue } : {}),
+      ...(address.street ? { streetAddress: address.street } : {}),
+      ...(address.locality ? { addressLocality: address.locality } : {}),
+      ...(address.region ? { addressRegion: address.region } : {}),
+      ...(address.postcode ? { postalCode: address.postcode } : {}),
+      ...(address.countryCode ? { addressCountry: address.countryCode } : {}),
+    } } : {}),
+    ...(address && geo ? { geo: { '@type': 'GeoCoordinates', ...geo } } : {}),
+    ...(openingHours.length ? { openingHoursSpecification: openingHours } : {}),
     ...(url ? { url } : {}),
   };
 }

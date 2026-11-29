@@ -8,7 +8,14 @@ test('business and owner-editable collections pass validation', () => {
   const schema = businessStructuredData();
   assert.equal(schema['@type'], 'Store');
   assert.equal(schema.email, butcherContent.business.email);
-  assert.equal(schema.openingHoursSpecification.length, butcherContent.business.hours.filter(x => x.opens).length);
+  const { address, geo, hours, name, telephone } = butcherContent.business;
+  const openDays = hours.filter(entry => entry.opens);
+  assert.equal(schema.name, name);
+  assert.equal(schema.telephone, telephone || undefined);
+  assert.equal(schema.address?.streetAddress, address?.street || undefined);
+  assert.equal(schema.address?.addressCountry, address?.countryCode || undefined);
+  assert.equal(schema.geo?.latitude, address ? geo?.latitude : undefined);
+  assert.equal(schema.openingHoursSpecification?.length, openDays.length || undefined);
 });
 
 test('weekly owner edits can change the dates, availability and price together', () => {

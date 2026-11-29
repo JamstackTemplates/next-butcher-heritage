@@ -7,7 +7,7 @@ import { PageHead } from '../../components/page-head';
 import { dateLabel } from '../../lib/dates';
 import { pageMetadata } from '../../lib/metadata';
 
-export const metadata = pageMetadata('/christmas/', 'Christmas', 'Browse Christmas hams, turkey and roasts, see Adelaide market collection dates, and send a preorder enquiry.');
+export const metadata = pageMetadata('/christmas/', 'Christmas', 'Browse Christmas hams, turkey and roasts, see collection dates, and send a preorder enquiry.');
 
 export default function ChristmasPage() {
   return <>
@@ -34,7 +34,7 @@ export default function ChristmasPage() {
     <section className="paper-surface section-pad">
       <div className="wrap max-w-5xl">
         <Heading>Christmas preorder list</Heading>
-        <Paragraph className="mt-3 mb-7 text-muted">House-smoked hams, Barossa turkey and cuts for the Christmas table.</Paragraph>
+        <Paragraph className="mt-3 mb-7 text-muted">House-smoked hams, free-range turkey and cuts for the Christmas table.</Paragraph>
         <ChristmasLedger items={christmasItems}/>
       </div>
     </section>

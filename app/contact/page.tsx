@@ -1,5 +1,5 @@
 import { business } from '../../content/business';
-import { ContactLinks, DirectionsLink, OpeningTicket, Paragraph, ShopAddress, Subheading, VisitMap, WeeklyHours } from '../../components/counter';
+import { ContactLinks, OpeningTicket, Paragraph, ShopLocation, WeeklyHours } from '../../components/counter';
 import { CopyEmail } from '../../components/copy-email';
 import { JamstacksSupportForm } from '../../components/jamstacks-support-form';
 import { PageHead } from '../../components/page-head';
@@ -10,18 +10,19 @@ export const metadata = pageMetadata('/contact/', 'Contact', business.enquiries.
 
 export default function ContactPage() {
   const hosted = Boolean(site.jamstacksSite && site.jamstacksEmbedUrl);
+  const { address, hours, phone } = business;
   return <>
     <PageHead icon="envelope" title="Talk to the counter">
       <p>{business.enquiries.introduction}</p>
     </PageHead>
     <div className="marble-surface section-pad">
-      <div className="wrap grid items-start gap-6 md:grid-cols-[1.05fr_.95fr] md:gap-x-9">
-        <section className="enamel p-5 sm:p-7 md:col-start-2 md:row-start-1" aria-labelledby="email-and-phone">
-          <h2 id="email-and-phone" className="font-display text-xl sm:text-2xl">Email and phone</h2>
+      <div className="wrap grid grid-cols-1 items-start gap-6 md:grid-cols-[minmax(0,1.05fr)_minmax(0,.95fr)] md:gap-x-9">
+        <section className="enamel p-5 sm:p-7 md:col-start-2 md:row-start-1" aria-labelledby="contact-details">
+          <h2 id="contact-details" className="font-display text-xl sm:text-2xl">{phone ? 'Email and phone' : 'Email'}</h2>
           <div className="mt-4"><ContactLinks/></div>
           <div className="mt-4 flex flex-wrap items-center gap-3"><CopyEmail email={business.email}/></div>
         </section>
-        <section className="docket torn-docket p-5 pb-9 sm:p-8 sm:pb-12 md:col-start-1 md:row-span-2 md:row-start-1" aria-labelledby="send">
+        <section className="docket torn-docket p-5 pb-9 wrap-anywhere sm:p-8 sm:pb-12 md:col-start-1 md:row-span-2 md:row-start-1" aria-labelledby="send">
           <h2 id="send" className="font-display text-xl sm:text-2xl">{hosted ? 'Send an enquiry' : 'Write to us directly'}</h2>
           <div className="mt-4">
             {hosted ? <JamstacksSupportForm siteId={site.jamstacksSite} embedUrl={site.jamstacksEmbedUrl} email={business.email}/> :
@@ -40,21 +41,18 @@ export default function ContactPage() {
         </section>
       </div>
     </div>
-    <section className="paper-surface section-pad">
-      <div className="wrap grid gap-8 lg:grid-cols-[.8fr_1.2fr] lg:gap-12">
-        <div className="enamel px-5 py-6 sm:px-8">
+    {(address || hours.length > 0) && <section className="paper-surface section-pad">
+      <div className={`wrap grid gap-8 lg:gap-12 ${address && hours.length ? 'lg:grid-cols-[.8fr_1.2fr]' : ''}`}>
+        {hours.length > 0 && <div className="enamel max-w-xl px-5 py-6 sm:px-8">
           <h2 className="font-display text-xl sm:text-2xl">Trading hours</h2>
           <OpeningTicket className="my-4"/>
           <WeeklyHours/>
-        </div>
-        <div>
-          <Subheading className="mb-3">At the market</Subheading>
-          <ShopAddress/>
-          <Paragraph className="mt-2 text-muted">{business.directions}</Paragraph>
-          <div className="mt-3 mb-5"><DirectionsLink>Get directions</DirectionsLink></div>
-          <VisitMap>Show market map</VisitMap>
-        </div>
+        </div>}
+        {address && <div className="max-w-2xl">
+          <h2 className="mb-3 font-display text-lg sm:text-xl">Visit the shop</h2>
+          <ShopLocation/>
+        </div>}
       </div>
-    </section>
+    </section>}
   </>;
 }
